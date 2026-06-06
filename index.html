@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora CLT vs PJ: Quanto cobrar para valer a pena? | Simulador Inteligente</title>
+    <meta name="description" content="Descubra a equivalência salarial real entre CLT e PJ. Calcule seus custos, impostos, margem de lucro e saiba exatamente quanto cobrar na nota fiscal para mudar de regime sem perder dinheiro.">
+    <style>
+        :root {
+            --primary-color: #1b5e20;
+            --primary-hover: #144517;
+            --secondary-color: #263238;
+            --background-color: #f4f6f7;
+            --text-color: #37474f;
+            --card-background: #ffffff;
+            --accent-color: #e8f5e9;
+            --border-color: #cfd8dc;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.7;
+            padding: 15px;
+        }
+
+        .wrapper { max-width: 960px; margin: 0 auto; }
+
+        header { text-align: center; padding: 30px 10px; margin-bottom: 20px; }
+        header h1 { font-size: 2.4rem; color: var(--secondary-color); margin-bottom: 12px; font-weight: 700; letter-spacing: -0.5px; }
+        header p { font-size: 1.1rem; color: #607d8b; max-width: 700px; margin: 0 auto; }
+
+        .adsense-placeholder {
+            background: #e0e0e0; border: 2px dashed #9e9e9e; padding: 20px;
+            text-align: center; color: #616161; font-size: 0.85rem;
+            margin-bottom: 30px; border-radius: 8px; text-transform: uppercase; letter-spacing: 1.5px;
+        }
+
+        .calculator-card {
+            background: var(--card-background); padding: 30px; border-radius: 12px;
+            box-shadow: var(--shadow); border: 1px solid var(--border-color);
+            margin-bottom: 35px;
+        }
+
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; font-weight: 600; margin-bottom: 8px; color: var(--secondary-color); font-size: 0.95rem; }
+        
+        .input-wrapper { position: relative; display: flex; align-items: center; }
+        .input-wrapper span { position: absolute; left: 14px; color: #78909c; font-weight: 600; font-size: 0.95rem; pointer-events: none; }
+        
+        input, select { width: 100%; padding: 12px 12px 12px 45px; border: 2px solid var(--border-color); border-radius: 6px; font-size: 16px; transition: all 0.3s ease; color: var(--text-color); background-color: #fff; }
+        input:focus, select:focus { outline: none; border-color: var(--primary-color); box-shadow: 0 0 0 3px rgba(27, 94, 32, 0.1); }
+
+        button {
+            width: 100%; background-color: var(--primary-color); color: white; padding: 16px;
+            border: none; border-radius: 6px; font-size: 18px; font-weight: bold; cursor: pointer;
+            transition: background-color 0.2s ease; margin-top: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        button:hover { background-color: var(--primary-hover); }
+
+        .results-box {
+            margin-top: 30px; padding: 25px; background-color: var(--accent-color);
+            border-left: 6px solid var(--primary-color); border-radius: 8px; display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        .results-box h2 { font-size: 1.4rem; color: var(--primary-hover); margin-bottom: 18px; font-weight: 700; }
+        .result-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px dashed rgba(0,0,0,0.12); font-size: 1rem; }
+        .result-row.final { border-bottom: none; margin-bottom: 0; padding-bottom: 0; margin-top: 20px; background: #ffffff; padding: 18px; border-radius: 8px; border: 1px solid rgba(27, 94, 32, 0.2); box-shadow: 0 2px 8px rgba(0,0,0,0.02); }
+        .result-row.highlight-blue { background: #e3f2fd; border: 1px solid #90caf9; padding: 15px; border-radius: 8px; margin-top: 12px; border-bottom: none; }
+        .result-value { font-weight: 700; color: var(--secondary-color); }
+        .result-value.highlight { color: var(--primary-color); font-size: 1.7rem; }
+        .result-value.blue { color: #1565c0; font-size: 1.4rem; }
+
+        .diagnostic-container {
+            margin-top: 25px; background: #ffffff; padding: 20px;
+            border-radius: 8px; border: 1px solid #b0bec5;
+        }
+        .diagnostic-container h3 { color: var(--secondary-color); font-size: 1.15rem; margin-bottom: 10px; display: flex; align-items: center; }
+        .diagnostic-container p { font-size: 0.98rem; color: #455a64; text-align: left; margin-bottom: 12px; line-height: 1.6; }
+        .diagnostic-container p:last-child { margin-bottom: 0; }
+        .diagnostic-highlight { font-weight: 700; color: #1b5e20; }
+
+        .seo-content {
+            background: var(--card-background); padding: 40px; border-radius: 12px;
+            box-shadow: var(--shadow); border: 1px solid var(--border-color);
+            margin-bottom: 35px;
+        }
+        .seo-content h2 { color: var(--secondary-color); margin-top: 35px; margin-bottom: 15px; font-size: 1.6rem; border-bottom: 2px solid var(--accent-color); padding-bottom: 6px; font-weight: 700; }
+        .seo-content h2:first-child { margin-top: 0; }
+        .seo-content h3 { color: var(--secondary-color); margin-top: 25px; margin-bottom: 10px; font-size: 1.25rem; font-weight: 600; }
+        .seo-content p { color: #455a64; margin-bottom: 18px; font-size: 1.05rem; text-align: justify; }
+        .seo-content ul, .seo-content ol { margin-left: 25px; margin-bottom: 20px; color: #455a64; }
+        .seo-content li { margin-bottom: 10px; font-size: 1.05rem; }
+
+        .faq-section { margin-top: 30px; }
+        .faq-item { margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid #edf2f7; }
+        .faq-item h4 { font-size: 1.15rem; color: var(--secondary-color); margin-bottom: 8px; font-weight: 600; }
+
+        .institutional-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; margin-top: 25px; }
+        .inst-card { background: #fafbfc; padding: 25px; border: 1px solid #e2e8f0; border-radius: 8px; }
+        .contact-form input, .contact-form textarea { width: 100%; padding: 12px; margin-bottom: 12px; border: 1px solid var(--border-color); border-radius: 6px; font-family: inherit; font-size: 0.95rem; }
+        .contact-form textarea { height: 100px; resize: none; }
+        .contact-form button { padding: 12px; font-size: 16px; margin-top: 0; }
+
+        footer { text-align: center; margin-top: 50px; padding: 40px 20px; color: #78909c; font-size: 0.9rem; border-top: 1px solid var(--border-color); }
+        .footer-links { margin-bottom: 20px; }
+        .footer-links a { color: var(--primary-color); text-decoration: none; margin: 0 12px; font-weight: 600; cursor: pointer; transition: color 0.2s; }
+        .footer-links a:hover { color: var(--primary-hover); text-decoration: underline; }
+
+        .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.55); overflow-y: auto; backdrop-filter: blur(2px); }
+        .modal-content { background-color: #fff; margin: 5% auto; padding: 35px; border-radius: 10px; max-width: 700px; width: 92%; color: var(--text-color); position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+        .close-modal { position: absolute; right: 25px; top: 20px; font-size: 30px; font-weight: bold; color: #b0bec5; cursor: pointer; transition: color 0.2s; }
+        .close-modal:hover { color: #37474f; }
+        
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 1.9rem; }
+            .form-grid { grid-template-columns: 1fr; gap: 10px; }
+            .institutional-grid { grid-template-columns: 1fr; gap: 20px; }
+            .result-row { flex-direction: column; align-items: flex-start; }
+            .result-value { margin-top: 5px; }
+            .seo-content { padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="wrapper">
+    <header>
+        <h1>Calculadora CLT vs PJ: Quanto cobrar para valer a pena?</h1>
+        <p>O simulador definitivo de equivalência salarial e planejamento tributário para você migrar da carteira assinada para o CNPJ sem perder dinheiro</p>
+    </header>
+
+    <div class="adsense-placeholder">[Bloco de Anúncio Superior - Google AdSense]</div>
+
+    <main>
+        <section class="calculator-card">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="salario">Salário Líquido Alvo (Dinheiro livre no bolso)</label>
+                    <div class="input-wrapper">
+                        <span>R$</span>
+                        <input type="number" id="salario" placeholder="Ex: 7000" min="0">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="custosFixos">Custos Fixos Mensais (Contador, Internet, Licenças)</label>
+                    <div class="input-wrapper">
+                        <span>R$</span>
+                        <input type="number" id="custosFixos" placeholder="Ex: 450" min="0" value="0">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="vr">Benefício Alimentação / VR Desejado (Mensal)</label>
+                    <div class="input-wrapper">
+                        <span>R$</span>
+                        <input type="number" id="vr" placeholder="Ex: 800" min="0" value="0">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="beneficios">Plano de Saúde e Previdência (Mensal)</label>
+                    <div class="input-wrapper">
+                        <span>R$</span>
+                        <input type="number" id="beneficios" placeholder="Ex: 400" min="0" value="0">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="margemLucro">Margem de Lucro Corporativa Exigida</label>
+                    <select id="margemLucro">
+                        <option value="0.20">20% (Mercado Altamente Competitivo)</option>
+                        <option value="0.30" selected>30% (Recomendado - Equilibrado)</option>
+                        <option value="0.50">50% (Serviços Especializados de Alto Valor)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="impostoAliquota">Alíquota de Imposto sobre o Faturamento</label>
+                    <select id="impostoAliquota">
+                        <option value="0.06" selected>6% (Simples Nacional - Anexo III / Fator R)</option>
+                        <option value="0.155">15.5% (Simples Nacional - Anexo V Direto)</option>
+                        <option value="0.1633">16.33% (Lucro Presumido Nacional Médio)</option>
+                    </select>
+                </div>
+            </div>
+
+            <button onclick="calcularPrecificacaoProfissional()">Gerar Orçamento Técnico de Contrato</button>
+
+            <div class="results-box" id="resultadoBox">
+                <h2>Demonstrativo de Viabilidade Financeira</h2>
+                
+                <div class="result-row">
+                    <span>Provisão Anualizada de Inatividade (Férias e 13º Mensais):</span>
+                    <span class="result-value" id="resProvisao">R$ 0,00</span>
+                </div>
+                <div class="result-row">
+                    <span>Despesas Operacionais e Benefícios Somados:</span>
+                    <span class="result-value" id="resCustos">R$ 0,00</span>
+                </div>
+                <div class="result-row">
+                    <span>Ponto de Equilíbrio Comercial (Break-even de Subsistência):</span>
+                    <span class="result-value" id="resEquilibrio" style="color: #b71c1c;">R$ 0,00</span>
+                </div>
+                <div class="result-row">
+                    <span>Carga Tributária da Nota Fiscal + Lucro Retido da Empresa:</span>
+                    <span class="result-value" id="resImpostoLucro">R$ 0,00</span>
+                </div>
+                
+                <div class="result-row final">
+                    <div>
+                        <strong>Valor do Faturamento Mensal Mínimo (Valor da Nota Fiscal):</strong><br>
+                        <small style="color: #607d8b;">Sua proposta ou mensalidade (Retainer Fee) base para o cliente.</small>
+                    </div>
+                    <span class="result-value highlight" id="faturamentoPJ">R$ 0,00</span>
+                </div>
+
+                <div class="result-row final highlight-blue">
+                    <div>
+                        <strong>Preço de Venda Mínimo por Hora Técnico Produtiva:</strong><br>
+                        <small style="color: #455a64;">Faturamento dividido pelo teto de 120 horas faturáveis por mês.</small>
+                    </div>
+                    <span class="result-value blue" id="precoHoraPJ">R$ 0,00 / hora</span>
+                </div>
+
+                <div class="diagnostic-container" id="diagnosticoCenario">
+                    <h3>💡 Resumo do seu Cenário PJ vs CLT</h3>
+                    <div id="textoDiagnostico"></div>
+                </div>
+            </div>
+        </section>
+
+        <div class="adsense-placeholder">[Bloco de Anúncio Central - Google AdSense]</div>
+
+        <article class="seo-content">
+            <h2>Quanto cobrar sendo PJ para o salário valer a pena?</h2>
+            <p>A transição do modelo de emprego tradicional baseado na Consolidação das Leis do Trabalho (CLT) para o modelo de prestação de serviços como Pessoa Jurídica (PJ) tornou-se uma tendência consolidada no mercado corporativo brasileiro. No entanto, essa mudança esconde armadilhas matemáticas severas para os profissionais que desconsideram os conceitos fundamentais de contabilidade de custos e precificação empresarial.</p>
+            <p>Muitas pessoas aceitam propostas convertendo apenas o salário bruto anterior em notas fiscais, o que acarreta perdas severas no padrão de vida. Cobrar o preço certo é o pilar estrutural que separa um empresário autônomo sustentável de um trabalhador precarizado portador de um CNPJ de fachada. Uma empresa de prestação de serviços possui custos operacionais fixos, incidência de impostos sobre o faturamento e riscos contingenciais que precisam ser rigorosamente precificados.</p>
+
+            <h2>Os Quatro Pilares da Precificação Estrutural PJ</h2>
+            <p>Para construir uma proposta comercial justa que permita a rentabilidade do seu negócio jurídico e mantenha as suas contas pessoais protegidas, você precisa calcular seus preços com base em quatro pilares contábeis essenciais:</p>
+            
+            <h3>1. Custos Fixos e Variáveis da Empresa (A Estrutura Operacional)</h3>
+            <p>Mesmo atuando em regime de home office, uma microempresa gera despesas reuniões contínuas indispensáveis ao seu funcionamento legal. Esses custos devem ser mapeados e integrados ao preço final dos serviços prestados. Os custos fixos incluem os honorários da contabilidade regulamentar (obrigatória por lei), assinaturas de softwares especializados (como suítes de design, ferramentas de inteligência artificial, servidores de hospedagem e CRMs), custos com planos comerciais de internet e telefonia, taxas de manutenção bancária de contas jurídicas, além das taxas anuais de licenciamento de alvará expedidas pelas prefeituras municipais.</p>
+
+            <h3>2. Impostos e Encargos Fiscais Governamentais</h3>
+            <p>No ambiente corporativo PJ, o profissional atua como responsável direto pelo recolhimento de suas obrigações tributárias, diferentemente do empregado registrado, cuja retenção ocorre de forma automática antes do depósito salarial. Cada nota fiscal emitida sofre incidência imediata de impostos cujo percentual varia segundo a Classificação Nacional de Atividades Econômicas (CNAE) e o regime fiscal adotado.</p>
+            <p>No Simples Nacional, os impostos intelectuais começam em 6% se enquadrados no Anexo III através do mecanismo do Fator R, mas podem atingir 15,5% de partida no Anexo V caso a folha de salários não atinja a proporção legal exigida. Ignorar o imposto bruto sobre a nota é o caminho mais rápido para ver a margem de lucro desaparecer.</p>
+
+            <h3>3. Benefícios Sociais e Provisão de Inatividade</h3>
+            <p>A ausência de garantias como 13º salário, depósito mensal de 8% de FGTS e o gozo de férias anuais remuneradas de 30 dias constitui o que chamamos de "custo invisível da CLT". Para operar como PJ sem sofrer perdas financeiras crônicas, o profissional deve criar uma <strong>Provisão de Inatividade</strong>. Se o objetivo é descansar 30 dias por ano, os 11 meses de faturamento ativo precisam absorver integralmente os custos de vida do mês parado. Numericamente, isso representa um acréscimo de aproximadamente 19,44% sobre o pró-labore base almejado.</p>
+
+            <h3>4. Margem de Lucro Empresarial e Pró-Labore</h3>
+            <p>Existe uma diferença conceitual profunda entre o pró-labore (o salário do dono da empresa) e o lucro retido. O pró-labore remunera a sua atividade operacional direta. A margem de lucro, por sua vez, é o prêmio pelo risco do negócio, servindo para acumular capital de giro, atualizar equipamentos (como computadores novos) e dar saúde financeira à empresa. Empresas competitivas atuam com margens entre 20% e 50%, valores que são distribuídos periodicamente aos sócios de forma isenta de imposto de renda, contanto que a contabilidade societária esteja devidamente regularizada.</p>
+
+            <h2>A Métrica das Horas Produtivas Reais (A Regra das 120 Horas)</h2>
+            <p>Um dos maiores equívocos metodológicos na precificação de serviços é dividir o faturamento almejado por 160 ou 220 horas (padrões de jornadas de trabalho da CLT). Na prática da prestação de serviços autônomos, essa conta é irreal.</p>
+            <p>Em uma rotina de negócios, cerca de 30% a 40% do tempo do profissional é consumido por atividades não faturáveis, tais como: prospecção de clientes, reuniões comerciais de alinhamento, desenvolvimento de propostas técnicas, emissão de notas fiscais, conciliação bancária e atualizações educacionais. Portanto, restam em média apenas <strong>120 horas produtivas e vendíveis por mês</strong>. Basear o valor da sua hora técnica sobre essa métrica realista assegura que o tempo gasto administrando o negócio seja financeiramente coberto.</p>
+
+            <div class="faq-section">
+                <h2>Perguntas Frequentes sobre Contratos PJ (FAQ)</h2>
+                <div class="faq-item">
+                    <h4>1. O que é o mecanismo do Fator R no Simples Nacional?</h4>
+                    <p>O Fator R é um cálculo que permite que empresas prestadoras de serviços intelectuais migrem a tributação do Anexo V (com alíquota inicial de 15,5%) para o Anexo III (com alíquota inicial de 6%). Para ter direito ao benefício, o valor gasto com a folha de salários e pró-labore da empresa nos últimos 12 meses deve equivaler a, no mínimo, 28% do faturamento bruto do negócio.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>2. Como deve funcionar o reajuste de valores em contratos PJ?</h4>
+                    <p>Ao contrário da CLT, que depende de dissídios sindicais coletivos, o reajuste nos contratos PJ deve ser formalmente pactuado em cláusula contratual específica. Recomenda-se estipular a correção automática de valores a cada período de 12 meses, utilizando índices oficiais de inflação de mercado, como o IPCA ou o IGP-M.</p>
+                </div>
+            </div>
+
+            <h2>Informações Institucionais e Suporte</h2>
+            <div class="institutional-grid">
+                <div class="inst-card">
+                    <h3>Quem Somos</h3>
+                    <p>O portal Precificação PJ Inteligente é uma plataforma educacional independente dedicada à disseminação de conhecimentos sobre gestão financeira corporativa, planejamento fiscal e contabilidade de custos para prestadores de serviços. Nosso objetivo é fornecer simuladores matemáticos abertos e materiais didáticos densos para auxiliar o crescimento de microempresas no ecossistema de negócios do Brasil.</p>
+                </div>
+                <div class="inst-card contact-form">
+                    <h3>Fale Conosco</h3>
+                    <form onsubmit="event.preventDefault(); alert('Formulário enviado com sucesso para validação do sistema!');">
+                        <input type="text" placeholder="Seu Nome Completo" required>
+                        <input type="email" placeholder="Seu E-mail Corporativo" required>
+                        <textarea placeholder="Escreva aqui sua dúvida de engenharia de custos..." required></textarea>
+                        <button type="submit">Enviar Mensagem</button>
+                    </form>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <div class="adsense-placeholder">[Bloco de Anúncio Inferior - Google AdSense]</div>
+
+    <footer>
+        <div class="footer-links">
+            <a onclick="abrirModal('modalPrivacidade')">Política de Privacidade</a> | 
+            <a onclick="abrirModal('modalTermos')">Termos de Uso</a>
+        </div>
+        <p>&copy; 2026 Precificação PJ Inteligente. Todos os direitos reservados.</p>
+    </footer>
+</div>
+
+<div id="modalPrivacidade" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="fecharModal('modalPrivacidade')">&times;</span>
+        <h2>Política de Privacidade</h2>
+        <p>Esta Política de Privacidade regula o tratamento dos dados coletados por este site. Ao utilizar nosso domínio, você concorda com as diretrizes estabelecidas.</p>
+        <h3>Cookies e Publicidade Google AdSense</h3>
+        <p>Este site veicula anúncios publicitários gerenciados pelo Google AdSense. O Google utiliza cookies (como o Cookie DART) para veicular anúncios direcionados com base no histórico de navegação. O usuário pode desativar o rastreamento do cookie DART acessando a página oficial de Políticas de Privacidade do Google.</p>
+    </div>
+</div>
+
+<div id="modalTermos" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="fecharModal('modalTermos')">&times;</span>
+        <h2>Termos de Uso</h2>
+        <p>Os algoritmos, simulações analíticas e valores monetários exibidos por este simulador de precificação atuam exclusivamente como ferramentas de apoio educacional e estimativas matemáticas teóricas. A plataforma não substitui o diagnóstico técnico de um profissional de contabilidade habilitado.</p>
+    </div>
+</div>
+
+<script>
+function calcularPrecificacaoProfissional() {
+    const proLaboreDesejado = parseFloat(document.getElementById('salario').value) || 0;
+    const custosFixosEmpresa = parseFloat(document.getElementById('custosFixos').value) || 0;
+    const vrDesejado = parseFloat(document.getElementById('vr').value) || 0;
+    const planoSaude = parseFloat(document.getElementById('beneficios').value) || 0;
+    const margemLucroPercent = parseFloat(document.getElementById('margemLucro').value) || 0;
+    const aliquotaImposto = parseFloat(document.getElementById('impostoAliquota').value) || 0;
+
+    if (proLaboreDesejado <= 0) {
+        alert("Por favor, preencha o valor do ganho líquido pessoal desejado para rodar os cálculos contábeis.");
+        return;
+    }
+
+    const provisaoInatividade = proLaboreDesejado * 0.1944;
+    const custosOperacionaisTotais = custosFixosEmpresa + vrDesejado + planoSaude;
+    const pontoEquilibrio = proLaboreDesejado + provisaoInatividade + custosOperacionaisTotais;
+    const divisorMarkup = 1 - aliquotaImposto - margemLucroPercent;
+    const faturamentoMensalPJ = pontoEquilibrio / divisorMarkup;
+    const impostoELucroEscondido = faturamentoMensalPJ - pontoEquilibrio;
+    const precoHoraTecnica = faturamentoMensalPJ / 120;
+
+    const salarioCLTEquivalente = faturamentoMensalPJ / 1.7;
+
+    const formatar = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+    document.getElementById('resProvisao').innerText = formatar(provisaoInatividade);
+    document.getElementById('resCustos').innerText = formatar(custosOperacionaisTotais);
+    document.getElementById('resEquilibrio').innerText = formatar(pontoEquilibrio);
+    document.getElementById('resImpostoLucro').innerText = formatar(impostoELucroEscondido);
+    document.getElementById('faturamentoPJ').innerText = formatar(faturamentoMensalPJ);
+    document.getElementById('precoHoraPJ').innerText = formatar(precoHoraTecnica) + " / hora";
+
+    const htmlDiagnostico = `
+        <p>Para você colocar <span class="diagnostic-highlight">${formatar(proLaboreDesejado)}</span> limpos no bolso todo mês, a sua empresa precisa faturar obrigatoriamente no mínimo <span class="diagnostic-highlight">${formatar(faturamentoMensalPJ)}</span> na Nota Fiscal.</p>
+        
+        <p><strong>Por que esse valor é tão alto?</strong> Diferente da física, a engenharia reversa da calculadora protege o seu bolso: ela embutiu <span class="diagnostic-highlight">${formatar(provisaoInatividade)}</span> para pagar suas férias anuais, cobriu suas despesas operacionais e de saúde de <span class="diagnostic-highlight">${formatar(custosOperacionaisTotais)}</span>, separou os ${aliquotaImposto * 100}% de impostos do governo e blindou a margem de lucro de ${margemLucroPercent * 100}% da sua empresa.</p>
+        
+        <p>⚖️ <strong>O Comparativo de Mercado (Fator CLT):</strong> No ambiente corporativo, uma proposta de contrato PJ de <span class="diagnostic-highlight">${formatar(faturamentoMensalPJ)}</span> equivale a uma vaga de emprego CLT com o salário bruto de aproximadamente <span class="diagnostic-highlight">${formatar(salarioCLTEquivalente)}</span>. Se a empresa contratante te oferecer menos do que o faturamento calculado, significa que você estará pagando para trabalhar e perdendo benefícios em relação à carteira assinada!</p>
+        
+        <p>⏱️ <strong>Preço por Escopo:</strong> Se você não fechar um contrato mensal e preferir vender por projetos isolados, utilize o valor mínimo de <span class="diagnostic-highlight">${formatar(precoHoraTecnica)} por hora</span> multiplicado pela quantidade de horas estimadas do projeto para não tomar prejuízo.</p>
+    `;
+    
+    document.getElementById('textoDiagnostico').innerHTML = htmlDiagnostico;
+
+    document.getElementById('resultadoBox').style.display = 'block';
+    document.getElementById('resultadoBox').scrollIntoView({ behavior: 'smooth' });
+}
+
+function abrirModal(idModal) { document.getElementById(idModal).style.display = "block"; }
+function fecharModal(idModal) { document.getElementById(idModal).style.display = "none"; }
+window.onclick = function(event) {
+    if (event.target.className === 'modal') { event.target.style.display = "none"; }
+}
+</script>
+
+</body>
+</html>
